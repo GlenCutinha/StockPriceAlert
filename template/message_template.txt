@@ -1,0 +1,6 @@
+{% for news in articles %}
+Headline:{{ news['title'] }}
+By:{{ news['author'] }}
+Description:{{ news['description'] }}
+News link:{{ news['url'] }}
+{% endfor %}

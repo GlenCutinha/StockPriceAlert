@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+<br>
+<br>
+<table style="border: 1px solid black; border-collapse: collapse;">
+    <tr>
+        <th style="border: 1px solid black; padding: 8px;">Company Name</th>
+        <th style="border: 1px solid black; padding: 8px;">Ticker</th>
+        <th style="border: 1px solid black; padding: 8px;">From date</th>
+        <th style="border: 1px solid black; padding: 8px;">From date price</th>
+        <th style="border: 1px solid black; padding: 8px;">To date</th>
+        <th style="border: 1px solid black; padding: 8px;">To date price</th>
+        <th style="border: 1px solid black; padding: 8px;">% Price change</th>
+    </tr>
+    <tr>
+        <td style="border: 1px solid black;"><strong>{{ stock['company_name'] }}</strong></td>
+        <td style="border: 1px solid black;"><strong>{{ stock['ticker'] }}</strong></td>
+        <td style="border: 1px solid black;">{{ stock['from_date'] }}</td>
+        <td style="border: 1px solid black;">{{ stock['from_date_price'] }}</td>
+        <td style="border: 1px solid black;">{{ stock['to_date'] }}</td>
+        <td style="border: 1px solid black;">{{ stock['to_date_price'] }}</td>
+        {% if stock['price_change_pct'] >= 0 %}
+        <td style="border: 1px solid black;"><strong  style="color: green;">{{ stock['price_change_pct'] }}</strong></td>
+        {% else %}
+        <td style="border: 1px solid black;"><strong style="color: red;">{{ stock['price_change_pct'] }}</strong></td>
+        {% endif %}
+    </tr>
+</table>
+<br>
+<br>
+<h3>Top Headlines:</h3>
+{% for news in articles %}
+<p>
+    <strong>Headline:</strong>{{ news['title'] }}<br>
+    <strong>By:</strong>{{ news['author'] }}<br>
+    <strong>Description:</strong>{{ news['description'] }}<br>
+    <strong>News link:</strong>{{ news['url'] }}<br>
+</p>
+{% endfor %}
+</body>
+</html>
